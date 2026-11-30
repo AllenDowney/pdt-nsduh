@@ -23,13 +23,19 @@ terms:
     NSDUH public-use files (PUFs) have been treated with a number of disclosure-avoidance
     methods." The codebooks give a recommended citation and no terms. ICPSR also distributes
     the series, under its own terms, which pdt-nsduh doesn't use.
+  basis: >
+    The public use files and their codebooks are SAMHSA's publications, which works of the US government
+    are not protected by copyright (17 U.S.C. 105), and SAMHSA states no restriction on their use or
+    redistribution, so the data, the documentation and pdt-nsduh's records of them may be shared,
+    citing SAMHSA as the source. A caveat: the files and codebooks were prepared for SAMHSA by its
+    contractor, RTI International (contract 75S20322C00001), and a contractor's work isn't always a work
+    of the government; this reading treats them as SAMHSA's publication, as SAMHSA distributes them.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: '2026-11-20'
-  notice: 'Source: Substance Abuse and Mental Health Services Administration, Center for Behavioral Health Statistics and Quality, National Survey on Drug Use and Health public use files, 2023-2025.'
+  reviewed_on: '2026-11-29'
 dimensions:
   wave:
     label: "year"

@@ -12,11 +12,7 @@ SAMHSA's annual survey of substance use, mental health and treatment in the civi
 
 ## Terms of use
 
-The terms are at https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/datafiles. Allen Downey reviewed the terms on 2026-11-20: the metadata, the documentation and the common-format data ship, with this notice:
-
-> Source: Substance Abuse and Mental Health Services Administration, Center for Behavioral Health Statistics and Quality, National Survey on Drug Use and Health public use files, 2023-2025.
-
-
+SAMHSA states no terms of use on its NSDUH public use data page, and the codebooks give a recommended citation and no terms. pdt-nsduh shares the documentation and its records of it as SAMHSA's publication, a work of the US government; the files were prepared for SAMHSA by RTI International, a caveat recorded with the basis. The terms, as reviewed on 2026-11-29, are in [`dataset.yaml`](dataset.yaml).
 
 ## How to get the data
 
