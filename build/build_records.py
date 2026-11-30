@@ -52,6 +52,7 @@ META = ROOT / "metadata"
 DATASET = "nsduh"
 CROSSWALK = "nsduh-puf-comparability-2025"
 RULE_VERSION = "0.1"
+SPEC = {}
 
 # ---------------------------------------------------------------- the codebook
 
@@ -386,8 +387,12 @@ def links_and_groups(records_by_release, crosswalk, releases):
     links, report = [], []
     order = sorted(releases)
     have = {rel: {r["name"].upper(): r["name"] for r in recs} for rel, recs in records_by_release.items()}
+    # No links between identifiers: QUESTID2 numbers respondents within a year, and the
+    # codebook says the IDs may be repeated in other years, so a link would invite a join.
+    ids = {r["name"].upper() for recs in records_by_release.values() for r in recs
+           if r.get("measure") == "identifier"}
     for a, b in zip(order, order[1:]):
-        for name in sorted(set(have[a]) & set(have[b])):
+        for name in sorted((set(have[a]) & set(have[b])) - ids):
             cw = crosswalk.get(name)
             if not cw:
                 report.append(("links", f"`{name}` isn't in the comparability chart"))
@@ -414,6 +419,17 @@ def links_and_groups(records_by_release, crosswalk, releases):
                               "origin": {"origin": "publisher", "source": CROSSWALK, "location": f"row {cw['row']}"},
                               "note": "SAMHSA's crosswalk chart names it as the comparable variable. The chart's note: "
                                       + " ".join(str(cw["notes"] or "").split())})
+    # Links SAMHSA states outside the chart (build/slice.yaml publisher_links), quoting it.
+    for pl in SPEC.get("publisher_links", []):
+        a, b = str(pl["from"]["release"]), str(pl["to"]["release"])
+        fa, fb = pl["from"]["name"].upper(), pl["to"]["name"].upper()
+        if fa in have.get(a, {}) and fb in have.get(b, {}):
+            links.append({"from": {"release": a, "name": have[a][fa]}, "to": {"release": b, "name": have[b][fb]},
+                          "relations": pl["relations"],
+                          "origin": {"origin": "publisher", "source": pl["source"], "location": pl["location"]},
+                          "note": " ".join(pl["note"].split())})
+        else:
+            report.append(("links", f"publisher link {fa} {a} -> {fb} {b}: an end has no record"))
     groups = collections.defaultdict(list)
     for rel, recs in records_by_release.items():
         for r in recs:
@@ -432,7 +448,8 @@ def links_and_groups(records_by_release, crosswalk, releases):
 
 
 def main():
-    spec = yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
+    global SPEC
+    spec = SPEC = yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
     wanted = [n.upper() for n in spec["variables"]]
     measures = {n.upper(): m for n, m in spec["variables"].items()}
     crosswalk = load_crosswalk()

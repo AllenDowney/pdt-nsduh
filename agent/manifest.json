@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.6",
- "inputs_sha256": "41dedfa3d8dee21653b6402b52b86dbc9a5b173700d05abf2f4f304417abd27f",
+ "inputs_sha256": "b71d600a65f64c89754407d5743f237a5af0c579f13571f2ce5ce3cf76a511a1",
  "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "nsduh",
  "max_tokens": 20000,
@@ -19,22 +19,22 @@
    "releases": [
     "2023"
    ],
-   "n_in_scope": 45,
+   "n_in_scope": 51,
    "rule_versions": {},
    "notes": [],
-   "count": 45,
+   "count": 51,
    "files": [
     {
      "path": "shards/table/2023.jsonl",
      "form": "jsonl",
-     "variables": 45,
-     "tokens": 13332
+     "variables": 51,
+     "tokens": 14879
     },
     {
      "path": "shards/table/2023.txt",
      "form": "txt",
-     "variables": 45,
-     "tokens": 1808
+     "variables": 51,
+     "tokens": 1938
     }
    ]
   },
@@ -52,22 +52,22 @@
    "releases": [
     "2024"
    ],
-   "n_in_scope": 45,
+   "n_in_scope": 51,
    "rule_versions": {},
    "notes": [],
-   "count": 45,
+   "count": 51,
    "files": [
     {
      "path": "shards/table/2024.jsonl",
      "form": "jsonl",
-     "variables": 45,
-     "tokens": 13229
+     "variables": 51,
+     "tokens": 14776
     },
     {
      "path": "shards/table/2024.txt",
      "form": "txt",
-     "variables": 45,
-     "tokens": 1827
+     "variables": 51,
+     "tokens": 1957
     }
    ]
   },
@@ -85,22 +85,22 @@
    "releases": [
     "2025"
    ],
-   "n_in_scope": 47,
+   "n_in_scope": 53,
    "rule_versions": {},
    "notes": [],
-   "count": 47,
+   "count": 53,
    "files": [
     {
      "path": "shards/table/2025.jsonl",
      "form": "jsonl",
-     "variables": 47,
-     "tokens": 14005
+     "variables": 53,
+     "tokens": 15552
     },
     {
      "path": "shards/table/2025.txt",
      "form": "txt",
-     "variables": 47,
-     "tokens": 2067
+     "variables": 53,
+     "tokens": 2197
     }
    ]
   },
@@ -127,7 +127,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 6,
@@ -169,7 +169,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 18,
@@ -211,7 +211,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 6,
@@ -253,7 +253,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -295,7 +295,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -337,7 +337,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -379,7 +379,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -421,22 +421,22 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
-   "count": 3,
+   "count": 21,
    "files": [
     {
      "path": "shards/group/module-imputed-adult-mental-health.jsonl",
      "form": "jsonl",
-     "variables": 3,
-     "tokens": 826
+     "variables": 21,
+     "tokens": 5468
     },
     {
      "path": "shards/group/module-imputed-adult-mental-health.txt",
      "form": "txt",
-     "variables": 3,
-     "tokens": 232
+     "variables": 21,
+     "tokens": 621
     }
    ]
   },
@@ -463,7 +463,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 9,
@@ -505,7 +505,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 6,
@@ -547,7 +547,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -589,7 +589,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 9,
@@ -631,7 +631,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -673,7 +673,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -715,7 +715,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 10,
@@ -757,7 +757,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 6,
@@ -799,7 +799,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 30,
@@ -841,7 +841,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -881,7 +881,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 1,
@@ -923,7 +923,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {},
    "notes": [],
    "count": 9,
@@ -967,7 +967,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 137,
+   "n_in_scope": 155,
    "rule_versions": {
     "scale_signature_from_valid_labels": "0.2"
    },
@@ -993,8 +993,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 49,
-   "tokens": 2276
+   "variables": 55,
+   "tokens": 2459
   }
  ]
 }

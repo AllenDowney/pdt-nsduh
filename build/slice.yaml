@@ -80,6 +80,13 @@ variables:
   DSTCHR30: ordinal
   DSTEFF30: ordinal
   DSTNGD30: ordinal
+  # the K6 items as imputed, which KSSLR6MON is built from (its codebook entry); added 2026-11-29
+  IRDSTNRV30: ordinal
+  IRDSTHOP30: ordinal
+  IRDSTRST30: ordinal
+  IRDSTCHR30: ordinal
+  IRDSTEFF30: ordinal
+  IRDSTNGD30: ordinal
   KSSLR6MON: continuous
   SPDPSTMON: categorical
   SPDPSTYR: categorical
@@ -90,3 +97,27 @@ variables:
   IRSUICTHNK: categorical
   MHTRTPY3: categorical
   AMI5YR: categorical
+
+# Links SAMHSA states in a codebook note rather than in its crosswalk chart (which gives the
+# 2025 names their own row), written as SAMHSA says it. Added 2026-11-29.
+publisher_links:
+  - from: {release: "2024", name: NICVAPEVER}
+    to: {release: "2025", name: NICVAPEVER2}
+    relations: [renamed, data_revised]
+    source: nsduh-2025-codebook
+    location: "NICVAPEVER2, note"
+    note: >
+      SAMHSA's 2025 codebook: "Starting in 2025, the name of this variable changed for all years it has
+      been included on the NSDUH data file (2022-present) due to a correction to the editing procedures
+      for nicotine vaping." The 2024 file's nicvapever was edited the earlier way, so its values can
+      differ from those SAMHSA would now give for 2024.
+  - from: {release: "2024", name: NICVAPMON}
+    to: {release: "2025", name: NICVAPMON2}
+    relations: [renamed, data_revised]
+    source: nsduh-2025-codebook
+    location: "NICVAPMON2, note"
+    note: >
+      SAMHSA's 2025 codebook: "Starting in 2025, the name of this variable changed for all years it has
+      been included on the NSDUH data file (2022-present) due to a correction to the editing procedures
+      for nicotine vaping." The 2024 file's nicvapmon was edited the earlier way, so its values can
+      differ from those SAMHSA would now give for 2024.
