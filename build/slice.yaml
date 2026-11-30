@@ -121,3 +121,12 @@ publisher_links:
       nicotine vaping." Its crosswalk chart gives NICVAPMON2 its own row and no comparable variable. pdt-nsduh
       reads the note as saying the 2024 file's nicvapmon comes from the earlier editing, so the two aren't the
       same values; whether SAMHSA reissued 2022-2024 data under the new name wasn't checked.
+
+# Notes added to a chart link's note, for what the chart's number doesn't show (dated).
+link_notes:
+  ILLYR:
+    2023->2024: >
+      The chart doesn't flag it, but the codebooks build ILLYR from INHALYR in 2023 and from INHALYR2 in
+      2024, and the 2024 codebook says of the inhalant variables: "Questions for inhalant use were revised
+      for the 2024 NSDUH. Consequently, starting in 2024, the name of this variable changed, and the
+      variable is not comparable to the one from years prior to 2024." (read 2026-11-30)

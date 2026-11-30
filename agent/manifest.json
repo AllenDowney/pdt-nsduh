@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.8",
- "inputs_sha256": "0c1087838b7f4693f60c7f4e80188b544b59482dde4da786df4216f78ab34ede",
+ "inputs_sha256": "ca50437894a02c8ffaff2c17b98b4309b90fffd3f8a67d44ffcc798ff5b82f7e",
  "generator_sha256": "d1aeafb3edcea7ef9478837dfa6b3afa6b88bd58c2989c61a9ec423be6c7446c",
  "dataset": "nsduh",
  "max_tokens": 20000,
@@ -993,8 +993,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 55,
-   "tokens": 2459
+   "variables": 59,
+   "tokens": 2495
   }
  ]
 }

@@ -393,6 +393,9 @@ def links_and_groups(records_by_release, crosswalk, releases):
     # codebook says the IDs may be repeated in other years, so a link would invite a join.
     ids = {r["name"].upper() for recs in records_by_release.values() for r in recs
            if r.get("measure") == "identifier"}
+    # Nor between the variance stratum and PSU: their codes are labels within a year's design
+    # (VESTR_C is 40001-40050 in 2023 and 2024, 50001-50050 in 2025), not values to match.
+    ids |= {"VESTR_C", "VEREP"}
     for a, b in zip(order, order[1:]):
         for name in sorted((set(have[a]) & set(have[b])) - ids):
             cw = crosswalk.get(name)
@@ -402,6 +405,9 @@ def links_and_groups(records_by_release, crosswalk, releases):
             ga, gb = cw["gen"].get(int(a)), cw["gen"].get(int(b))
             if ga is not None and ga == gb:
                 note = "SAMHSA's crosswalk chart gives it the same comparability number in both years."
+                extra = (SPEC.get("link_notes") or {}).get(name, {}).get(f"{a}->{b}")
+                if extra:
+                    note += " " + " ".join(extra.split())
                 if have[a][name] != have[b][name]:
                     note += f" The data files spell the name {have[a][name]} and {have[b][name]}."
                 links.append({"from": {"release": a, "name": have[a][name]}, "to": {"release": b, "name": have[b][name]},
