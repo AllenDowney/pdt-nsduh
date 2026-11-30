@@ -328,7 +328,9 @@ def build_record(name, release, rel, entry, counts, storage, spelled, measure, s
               "availability": {"origin": "data_file", "source": rel["data_source"],
                                "note": "n counts the rows whose value isn't a missing or unresolved code."}}
     if measure:
-        fields["measure"] = {"origin": "hand", "author": spec["author"], "date": spec["date"]}
+        fields["measure"] = {"origin": "hand", "author": spec["author"], "date": spec["date"],
+                             "note": "From the label and codes: whether the values are categories, ordered "
+                                     "categories, amounts or identifiers."}
     if rng:
         # The codebook's RANGE line gives the lowest and highest values that occur in the
         # release's data (checked here), not a limit on what a value can be, so a range that
@@ -426,7 +428,10 @@ def links_and_groups(records_by_release, crosswalk, releases):
         if fa in have.get(a, {}) and fb in have.get(b, {}):
             links.append({"from": {"release": a, "name": have[a][fa]}, "to": {"release": b, "name": have[b][fb]},
                           "relations": pl["relations"],
-                          "origin": {"origin": "publisher", "source": pl["source"], "location": pl["location"]},
+                          "origin": ({"origin": "hand", "author": "Claude (PublicDataToolkit Task 81)", "date": "2026-11-29",
+                                      "source": "nsduh-2025-codebook", "location": f"{pl['to']['name']}, note"}
+                                     if pl.get("judgment") else
+                                     {"origin": "publisher", "source": pl["source"], "location": pl["location"]}),
                           "note": " ".join(pl["note"].split())})
         else:
             report.append(("links", f"publisher link {fa} {a} -> {fb} {b}: an end has no record"))

@@ -98,26 +98,26 @@ variables:
   MHTRTPY3: categorical
   AMI5YR: categorical
 
-# Links SAMHSA states in a codebook note rather than in its crosswalk chart (which gives the
-# 2025 names their own row), written as SAMHSA says it. Added 2026-11-29.
+# Links from a SAMHSA codebook note rather than its crosswalk chart (which gives the 2025 names
+# their own row): a judgment, dated, quoting the note. Added 2026-11-29.
 publisher_links:
   - from: {release: "2024", name: NICVAPEVER}
     to: {release: "2025", name: NICVAPEVER2}
     relations: [renamed, data_revised]
-    source: nsduh-2025-codebook
-    location: "NICVAPEVER2, note"
+    judgment: true
     note: >
-      SAMHSA's 2025 codebook: "Starting in 2025, the name of this variable changed for all years it has
-      been included on the NSDUH data file (2022-present) due to a correction to the editing procedures
-      for nicotine vaping." The 2024 file's nicvapever was edited the earlier way, so its values can
-      differ from those SAMHSA would now give for 2024.
+      SAMHSA's 2025 codebook, NICVAPEVER2: "Starting in 2025, the name of this variable changed for all years it
+      has been included on the NSDUH data file (2022-present) due to a correction to the editing procedures for
+      nicotine vaping." Its crosswalk chart gives NICVAPEVER2 its own row and no comparable variable. pdt-nsduh
+      reads the note as saying the 2024 file's nicvapever comes from the earlier editing, so the two aren't the
+      same values; whether SAMHSA reissued 2022-2024 data under the new name wasn't checked.
   - from: {release: "2024", name: NICVAPMON}
     to: {release: "2025", name: NICVAPMON2}
     relations: [renamed, data_revised]
-    source: nsduh-2025-codebook
-    location: "NICVAPMON2, note"
+    judgment: true
     note: >
-      SAMHSA's 2025 codebook: "Starting in 2025, the name of this variable changed for all years it has
-      been included on the NSDUH data file (2022-present) due to a correction to the editing procedures
-      for nicotine vaping." The 2024 file's nicvapmon was edited the earlier way, so its values can
-      differ from those SAMHSA would now give for 2024.
+      SAMHSA's 2025 codebook, NICVAPMON2: "Starting in 2025, the name of this variable changed for all years it
+      has been included on the NSDUH data file (2022-present) due to a correction to the editing procedures for
+      nicotine vaping." Its crosswalk chart gives NICVAPMON2 its own row and no comparable variable. pdt-nsduh
+      reads the note as saying the 2024 file's nicvapmon comes from the earlier editing, so the two aren't the
+      same values; whether SAMHSA reissued 2022-2024 data under the new name wasn't checked.

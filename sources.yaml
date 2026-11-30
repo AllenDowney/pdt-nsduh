@@ -19,6 +19,7 @@ sources:
 - id: nsduh-2023-codebook
   title: NSDUH 2023 public use file codebook (v2)
   kind: codebook
+  lists_only_occurring_codes: true   # code 85 BAD DATA is listed only in a year a record has it (HEREVER: 2024 only)
   format: pdf
   url: https://www.samhsa.gov/data/system/files/media-puf-file/nsduh-2023-ds0001-info-codebook_v2.pdf
   path: data/raw/nsduh-2023-ds0001-info-codebook_v2.pdf
@@ -48,6 +49,7 @@ sources:
 - id: nsduh-2024-codebook
   title: NSDUH 2024 public use file codebook (v1)
   kind: codebook
+  lists_only_occurring_codes: true   # code 85 BAD DATA is listed only in a year a record has it (HEREVER: 2024 only)
   format: pdf
   url: https://www.samhsa.gov/data/system/files/media-puf-file/nsduh-2024-ds0001-info-codebook_v1.pdf
   path: data/raw/nsduh-2024-ds0001-info-codebook_v1.pdf
@@ -76,6 +78,7 @@ sources:
 - id: nsduh-2025-codebook
   title: NSDUH 2025 public use file codebook (v1)
   kind: codebook
+  lists_only_occurring_codes: true   # code 85 BAD DATA is listed only in a year a record has it (HEREVER: 2024 only)
   format: pdf
   url: https://www.samhsa.gov/data/system/files/media-puf-file/NSDUH-2025-DS0001-info-codebook_v1.pdf
   path: data/raw/NSDUH-2025-DS0001-info-codebook_v1.pdf
