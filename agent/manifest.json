@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.6",
+ "pdt_version": "0.2.7",
  "inputs_sha256": "c15d3298d849b4eccbc6cd0271a130c2f497c946b7df8f465e44ce3880b4710e",
- "generator_sha256": "52a2af200d96730a164b5d88beea4c28ca8b0c0e871644548554c0c84afad8e5",
+ "generator_sha256": "51ee29c7fe01cff38a99fa945fed4206710ce9fe23c8c5eed12521755b89fc5d",
  "dataset": "nsduh",
  "max_tokens": 20000,
  "shards": [
