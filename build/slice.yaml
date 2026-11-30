@@ -48,6 +48,10 @@ variables:
   CIGTRY: continuous
   CIGMON: categorical
   TOBMON: categorical
+  # 2022-2024 names; SAMHSA renamed both in 2025 after correcting its editing of nicotine vaping
+  # (the 2025 codebook's note), and its crosswalk chart doesn't call them comparable. Added 2026-11-29.
+  NICVAPEVER: categorical
+  NICVAPMON: categorical
   NICVAPEVER2: categorical
   NICVAPMON2: categorical
   # alcohol

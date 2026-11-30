@@ -1,4 +1,5 @@
 {"target": {"release": "2023", "variable": "CIGEVER"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
+{"target": {"release": "2023", "variable": "NICVAPEVER"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
 {"target": {"release": "2023", "variable": "ALCEVER"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
 {"target": {"release": "2023", "variable": "MJEVER"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
 {"target": {"release": "2023", "variable": "COCEVER"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
@@ -8,6 +9,7 @@
 {"target": {"release": "2023", "variable": "IRAMDEYR"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
 {"target": {"release": "2023", "variable": "IRSUICTHNK"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
 {"target": {"release": "2024", "variable": "cigever"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
+{"target": {"release": "2024", "variable": "nicvapever"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
 {"target": {"release": "2024", "variable": "alcever"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
 {"target": {"release": "2024", "variable": "mjever"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
 {"target": {"release": "2024", "variable": "cocever"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}

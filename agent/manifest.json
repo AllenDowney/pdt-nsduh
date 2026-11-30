@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.1",
- "inputs_sha256": "1978fd09a7bd7f93e8e70d448f11dcb8c880bd4fc45b0987cb446df843ff26b3",
- "generator_sha256": "5bd837fcfa83e3bb04c37847b6e1662f093b130380ce5a4ef1067334b670c30d",
+ "pdt_version": "0.2.6",
+ "inputs_sha256": "41dedfa3d8dee21653b6402b52b86dbc9a5b173700d05abf2f4f304417abd27f",
+ "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "nsduh",
  "max_tokens": 20000,
  "shards": [
@@ -19,22 +19,22 @@
    "releases": [
     "2023"
    ],
-   "n_in_scope": 43,
+   "n_in_scope": 45,
    "rule_versions": {},
    "notes": [],
-   "count": 43,
+   "count": 45,
    "files": [
     {
      "path": "shards/table/2023.jsonl",
      "form": "jsonl",
-     "variables": 43,
-     "tokens": 12388
+     "variables": 45,
+     "tokens": 13332
     },
     {
      "path": "shards/table/2023.txt",
      "form": "txt",
-     "variables": 43,
-     "tokens": 1601
+     "variables": 45,
+     "tokens": 1808
     }
    ]
   },
@@ -52,22 +52,22 @@
    "releases": [
     "2024"
    ],
-   "n_in_scope": 43,
+   "n_in_scope": 45,
    "rule_versions": {},
    "notes": [],
-   "count": 43,
+   "count": 45,
    "files": [
     {
      "path": "shards/table/2024.jsonl",
      "form": "jsonl",
-     "variables": 43,
-     "tokens": 12299
+     "variables": 45,
+     "tokens": 13229
     },
     {
      "path": "shards/table/2024.txt",
      "form": "txt",
-     "variables": 43,
-     "tokens": 1608
+     "variables": 45,
+     "tokens": 1827
     }
    ]
   },
@@ -94,13 +94,13 @@
      "path": "shards/table/2025.jsonl",
      "form": "jsonl",
      "variables": 47,
-     "tokens": 13089
+     "tokens": 14005
     },
     {
      "path": "shards/table/2025.txt",
      "form": "txt",
      "variables": 47,
-     "tokens": 1689
+     "tokens": 2067
     }
    ]
   },
@@ -127,7 +127,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 6,
@@ -136,13 +136,13 @@
      "path": "shards/group/module-adult-depression.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 2170
+     "tokens": 2677
     },
     {
      "path": "shards/group/module-adult-depression.txt",
      "form": "txt",
      "variables": 6,
-     "tokens": 368
+     "tokens": 518
     }
    ]
   },
@@ -169,7 +169,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 18,
@@ -178,13 +178,13 @@
      "path": "shards/group/module-adult-mental-health.jsonl",
      "form": "jsonl",
      "variables": 18,
-     "tokens": 8772
+     "tokens": 9156
     },
     {
      "path": "shards/group/module-adult-mental-health.txt",
      "form": "txt",
      "variables": 18,
-     "tokens": 823
+     "tokens": 861
     }
    ]
   },
@@ -211,7 +211,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 6,
@@ -220,13 +220,13 @@
      "path": "shards/group/module-alcohol.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 1977
+     "tokens": 2191
     },
     {
      "path": "shards/group/module-alcohol.txt",
      "form": "txt",
      "variables": 6,
-     "tokens": 506
+     "tokens": 548
     }
    ]
   },
@@ -253,7 +253,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -262,13 +262,13 @@
      "path": "shards/group/module-cocaine.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 908
+     "tokens": 1008
     },
     {
      "path": "shards/group/module-cocaine.txt",
      "form": "txt",
      "variables": 3,
-     "tokens": 221
+     "tokens": 320
     }
    ]
   },
@@ -295,7 +295,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -304,13 +304,13 @@
      "path": "shards/group/module-heroin.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 870
+     "tokens": 938
     },
     {
      "path": "shards/group/module-heroin.txt",
      "form": "txt",
      "variables": 3,
-     "tokens": 209
+     "tokens": 278
     }
    ]
   },
@@ -337,7 +337,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -346,13 +346,13 @@
      "path": "shards/group/module-identification.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 708
+     "tokens": 696
     },
     {
      "path": "shards/group/module-identification.txt",
      "form": "txt",
      "variables": 3,
-     "tokens": 340
+     "tokens": 341
     }
    ]
   },
@@ -379,7 +379,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -421,7 +421,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -463,7 +463,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 9,
@@ -472,13 +472,13 @@
      "path": "shards/group/module-imputed-demographics.jsonl",
      "form": "jsonl",
      "variables": 9,
-     "tokens": 3365
+     "tokens": 2981
     },
     {
      "path": "shards/group/module-imputed-demographics.txt",
      "form": "txt",
      "variables": 9,
-     "tokens": 751
+     "tokens": 603
     }
    ]
   },
@@ -505,7 +505,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 6,
@@ -514,13 +514,13 @@
      "path": "shards/group/module-marijuana.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 1754
+     "tokens": 2120
     },
     {
      "path": "shards/group/module-marijuana.txt",
      "form": "txt",
      "variables": 6,
-     "tokens": 346
+     "tokens": 447
     }
    ]
   },
@@ -547,7 +547,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -556,13 +556,13 @@
      "path": "shards/group/module-methamphetamine.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 951
+     "tokens": 1077
     },
     {
      "path": "shards/group/module-methamphetamine.txt",
      "form": "txt",
      "variables": 3,
-     "tokens": 231
+     "tokens": 344
     }
    ]
   },
@@ -589,22 +589,22 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
-   "count": 7,
+   "count": 9,
    "files": [
     {
      "path": "shards/group/module-nicotine.jsonl",
      "form": "jsonl",
-     "variables": 7,
-     "tokens": 1781
+     "variables": 9,
+     "tokens": 2593
     },
     {
      "path": "shards/group/module-nicotine.txt",
      "form": "txt",
-     "variables": 7,
-     "tokens": 368
+     "variables": 9,
+     "tokens": 579
     }
    ]
   },
@@ -631,7 +631,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -640,13 +640,13 @@
      "path": "shards/group/module-pain-relievers.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 1360
+     "tokens": 1530
     },
     {
      "path": "shards/group/module-pain-relievers.txt",
      "form": "txt",
      "variables": 3,
-     "tokens": 331
+     "tokens": 353
     }
    ]
   },
@@ -673,7 +673,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -715,7 +715,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 10,
@@ -724,13 +724,13 @@
      "path": "shards/group/module-recoded-adult-mental-health.jsonl",
      "form": "jsonl",
      "variables": 10,
-     "tokens": 3157
+     "tokens": 3308
     },
     {
      "path": "shards/group/module-recoded-adult-mental-health.txt",
      "form": "txt",
      "variables": 10,
-     "tokens": 506
+     "tokens": 555
     }
    ]
   },
@@ -757,7 +757,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 6,
@@ -766,7 +766,7 @@
      "path": "shards/group/module-recoded-demographics.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 2168
+     "tokens": 2156
     },
     {
      "path": "shards/group/module-recoded-demographics.txt",
@@ -799,22 +799,22 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
-   "count": 28,
+   "count": 30,
    "files": [
     {
      "path": "shards/group/module-recoded-drug-use.jsonl",
      "form": "jsonl",
-     "variables": 28,
-     "tokens": 5456
+     "variables": 30,
+     "tokens": 6174
     },
     {
      "path": "shards/group/module-recoded-drug-use.txt",
      "form": "txt",
-     "variables": 28,
-     "tokens": 591
+     "variables": 30,
+     "tokens": 859
     }
    ]
   },
@@ -841,7 +841,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 3,
@@ -850,13 +850,13 @@
      "path": "shards/group/module-recoded-income.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 1022
+     "tokens": 712
     },
     {
      "path": "shards/group/module-recoded-income.txt",
      "form": "txt",
      "variables": 3,
-     "tokens": 342
+     "tokens": 193
     }
    ]
   },
@@ -881,7 +881,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 1,
@@ -890,13 +890,13 @@
      "path": "shards/group/module-recoded-mental-health-services-utilization.jsonl",
      "form": "jsonl",
      "variables": 1,
-     "tokens": 356
+     "tokens": 427
     },
     {
      "path": "shards/group/module-recoded-mental-health-services-utilization.txt",
      "form": "txt",
      "variables": 1,
-     "tokens": 190
+     "tokens": 239
     }
    ]
   },
@@ -923,7 +923,7 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {},
    "notes": [],
    "count": 9,
@@ -932,13 +932,13 @@
      "path": "shards/group/module-sample-weighting-and-estimation-vars.jsonl",
      "form": "jsonl",
      "variables": 9,
-     "tokens": 1487
+     "tokens": 1310
     },
     {
      "path": "shards/group/module-sample-weighting-and-estimation-vars.txt",
      "form": "txt",
      "variables": 9,
-     "tokens": 400
+     "tokens": 290
     }
    ]
   },
@@ -967,24 +967,24 @@
     "2024",
     "2025"
    ],
-   "n_in_scope": 133,
+   "n_in_scope": 137,
    "rule_versions": {
     "scale_signature_from_valid_labels": "0.2"
    },
    "notes": [],
-   "count": 29,
+   "count": 31,
    "files": [
     {
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
-     "variables": 29,
-     "tokens": 7656
+     "variables": 31,
+     "tokens": 9656
     },
     {
      "path": "shards/scale/yes-no.txt",
      "form": "txt",
-     "variables": 29,
-     "tokens": 1092
+     "variables": 31,
+     "tokens": 1775
     }
    ]
   }
@@ -993,8 +993,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 47,
-   "tokens": 1903
+   "variables": 49,
+   "tokens": 2276
   }
  ]
 }

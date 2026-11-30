@@ -101,6 +101,24 @@ def paragraph_before(lines, k):
     return [l for l, _ in lines[j + 1:end + 1]], j + 1
 
 
+def is_heading(line):
+    """A section heading: capitals only, no lowercase letters, no '=' or 'Len :'."""
+    t = line.strip()
+    return bool(t) and not re.search(r"[a-z]", t) and "=" not in t and "Len" not in t and not REFS.match(t)
+
+
+def text_before(lines, k):
+    """The paragraph above index k as text lines, and its start: section headings dropped from
+    its top, and nothing if it holds another entry, a value or a frequency header (a layout
+    without a blank line between entries)."""
+    para, start = paragraph_before(lines, k)
+    if any(ENTRY.match(l) or VALUE_START.match(l) or ("Freq" in l and "Pct" in l) for l in para):
+        return [], start
+    while para and is_heading(para[0]):
+        para = para[1:]
+    return para, start
+
+
 def join(lines):
     return " ".join(" ".join(l.split()) for l in lines).strip()
 
@@ -124,20 +142,33 @@ def parse_codebook(text, columns):
         if name in entries:
             continue
         entry = {"name": name, "label": " ".join(m.group("label").split()), "page": page, "mark": mark}
-        # Item numbers or source variables, in parentheses just above the entry.
-        para, start = paragraph_before(lines, k)
-        if len(para) == 1 and REFS.match(para[0].strip()):
-            refs = [r.strip() for r in REFS.match(para[0].strip()).group("refs").split(",") if r.strip()]
+        # Item numbers or source variables, in parentheses just above the entry. A section
+        # heading in capitals ("RECODED DRUG USE") can sit on the line above them.
+        para, start = text_before(lines, k)
+        if para and REFS.match(para[-1].strip()):
+            refs = [r.strip() for r in REFS.match(para[-1].strip()).group("refs").split(",") if r.strip()]
             entry["refs"] = refs
-            para, start = paragraph_before(lines, start)
+            para = para[:-1]
+            if not para:
+                para, start = text_before(lines, start)
         else:
             refs = []
         # A recode lists its source variables; a question lists its questionnaire items.
         entry["recode"] = bool(refs) and all(r.upper() in columns for r in refs)
-        if para and not entry["recode"] and not para[0].strip().startswith("NOTE"):
-            entry["question"] = join(para)
-            para, start = paragraph_before(lines, start)
-        if para and para[0].strip().startswith("NOTE"):
+        # Question text: the paragraph above a questionnaire item's numbers, when it asks
+        # something. Other paragraphs above an entry are SAMHSA's notes on it ("The following
+        # variable, QUESTID2, is ...", "Missing values for the respondent's sex question were
+        # not permitted ...").
+        if para and not entry["recode"] and refs and "?" in join(para):
+            question = [join(para)]
+            para, start = text_before(lines, start)
+            # The question's lead-in ("The next question asks about ..."), up to a heading,
+            # another entry, a note, or a section note ("... marked by a1"), which is read below.
+            while para and not para[0].strip().startswith("NOTE") and "marked by a" not in join(para):
+                question.insert(0, join(para))
+                para, start = text_before(lines, start)
+            entry["question"] = " ".join(question)
+        if para:
             entry["note"] = join(para)
         if mark:
             # The section note that says "marked by a<mark>".
@@ -196,10 +227,11 @@ RESERVED = [
     (re.compile(r"^DID NOT USE"), ["inap"]),
 ]
 RULE_MISSING = {"origin": "rule", "rule": "nsduh_missing_from_labels", "rule_version": RULE_VERSION,
-                "note": "The codebook marks no code as missing. SAMHSA writes the labels of its reserved codes "
-                        "in capitals (85 BAD DATA, 94 DON'T KNOW, 97 REFUSED, 98 BLANK, 99 LEGITIMATE SKIP, "
-                        "91 NEVER USED, 93 DID NOT USE ...); the rule types those, and '.' labeled "
-                        "'Aged 12-17' (out of the universe)."}
+                "note": "SAMHSA's codebook doesn't mark codes as missing, but it writes the labels of its "
+                        "reserved codes in capitals (85 BAD DATA, 91 NEVER USED, 93 DID NOT USE, 94 DON'T KNOW, "
+                        "97 REFUSED, 98 BLANK, 99 LEGITIMATE SKIP, and 985, 991, ... for ages). This rule types "
+                        "codes with those labels as missing, and a blank ('.') labeled 'Aged 12-17' as "
+                        "inapplicable: the respondent was outside the ages the variable covers."}
 
 
 def classify(code, label):
@@ -293,9 +325,21 @@ def build_record(name, release, rel, entry, counts, storage, spelled, measure, s
     fields = {"storage_type": {"origin": "rule", "rule": "storage_type_from_values", "rule_version": RULE_VERSION,
                                "source": rel["data_source"]},
               "availability": {"origin": "data_file", "source": rel["data_source"],
-                               "note": "n counts the cases with a code that isn't missing or unresolved."}}
+                               "note": "n counts the rows whose value isn't a missing or unresolved code."}}
     if measure:
         fields["measure"] = {"origin": "hand", "author": spec["author"], "date": spec["date"]}
+    if rng:
+        # The codebook's RANGE line gives the lowest and highest values that occur in the
+        # release's data (checked here), not a limit on what a value can be, so a range that
+        # moves between releases is a property of the data, not a change in the documentation.
+        found = [code for code in counts[name] if code != "." and code not in missing_codes]
+        if found and (min(found), max(found)) == (rng["min"], rng["max"]):
+            fields["valid_range"] = {"origin": "data_file", "source": rel["data_source"],
+                                     "note": "The lowest and highest values in the data that aren't missing-value "
+                                             "codes; the codebook's RANGE line gives the same."}
+        else:
+            report.append(("counts", f"{release} `{rec['name']}`: the codebook's RANGE {rng['min']}-{rng['max']} "
+                                     f"isn't the data's {min(found) if found else None}-{max(found) if found else None}"))
     if entry.get("recode"):
         rec.setdefault("extensions", {})["nsduh"] = {"source_variables": entry["refs"]}
     record_origin = {**loc, "note": "The name is spelled as in this release's data file"
@@ -350,7 +394,7 @@ def links_and_groups(records_by_release, crosswalk, releases):
                 continue
             ga, gb = cw["gen"].get(int(a)), cw["gen"].get(int(b))
             if ga is not None and ga == gb:
-                note = "Same comparability number in the chart for both years."
+                note = "SAMHSA's crosswalk chart gives it the same comparability number in both years."
                 if have[a][name] != have[b][name]:
                     note += f" The data files spell the name {have[a][name]} and {have[b][name]}."
                 links.append({"from": {"release": a, "name": have[a][name]}, "to": {"release": b, "name": have[b][name]},
@@ -368,7 +412,7 @@ def links_and_groups(records_by_release, crosswalk, releases):
                               "to": {"release": b, "name": have[b][name]},
                               "relations": ["renamed"],
                               "origin": {"origin": "publisher", "source": CROSSWALK, "location": f"row {cw['row']}"},
-                              "note": "The chart names it the comparable variable. Its note: "
+                              "note": "SAMHSA's crosswalk chart names it as the comparable variable. The chart's note: "
                                       + " ".join(str(cw["notes"] or "").split())})
     groups = collections.defaultdict(list)
     for rel, recs in records_by_release.items():
@@ -383,7 +427,7 @@ def links_and_groups(records_by_release, crosswalk, releases):
                             "members": sorted(groups[mod], key=lambda m: (m["release"], m["name"])),
                             "ordered": False,
                             "origin": {"origin": "publisher", "source": CROSSWALK,
-                                       "note": "The chart's MODULE column; members limited to this slice."}})
+                                       "note": "The module SAMHSA's crosswalk chart gives each variable; only the variables pdt-nsduh covers."}})
     return links, group_lines, report
 
 
