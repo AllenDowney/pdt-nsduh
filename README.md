@@ -16,6 +16,8 @@ SAMHSA states no terms of use on its NSDUH public use data page, and the codeboo
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 The files are listed in [`sources.yaml`](sources.yaml), with where to get each and its checksum: SAMHSA's public use files page offers each year's data (Stata and other formats) and codebook without a login. `make download ARGS=--accept-terms` fetches them into `data/raw/`; unzip each `.dta` and convert each codebook with `pdftotext -layout` into `data/interim/` before `make build`.
 
 ## How to use the metadata
