@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.15",
+ "pdt_version": "0.3.1",
  "inputs_sha256": "a34b179cad5b5f71cdb2baae72e1360e7715ee4b639909bad4463d07446346fd",
- "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
+ "generator_sha256": "d27c38ec0f40c9aba200f8104e340ebfaf0785692f2a9cbc03f2b4658b5f77d0",
  "dataset": "nsduh",
  "max_tokens": 20000,
  "shards": [
@@ -184,7 +184,7 @@
      "path": "shards/group/module-adult-mental-health.txt",
      "form": "txt",
      "variables": 18,
-     "tokens": 862
+     "tokens": 861
     }
    ]
   },
@@ -262,7 +262,7 @@
      "path": "shards/group/module-cocaine.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 1009
+     "tokens": 1008
     },
     {
      "path": "shards/group/module-cocaine.txt",
@@ -304,7 +304,7 @@
      "path": "shards/group/module-heroin.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 939
+     "tokens": 938
     },
     {
      "path": "shards/group/module-heroin.txt",
@@ -436,7 +436,7 @@
      "path": "shards/group/module-imputed-adult-mental-health.txt",
      "form": "txt",
      "variables": 21,
-     "tokens": 622
+     "tokens": 621
     }
    ]
   },
@@ -556,7 +556,7 @@
      "path": "shards/group/module-methamphetamine.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 1078
+     "tokens": 1077
     },
     {
      "path": "shards/group/module-methamphetamine.txt",
@@ -646,7 +646,7 @@
      "path": "shards/group/module-pain-relievers.txt",
      "form": "txt",
      "variables": 3,
-     "tokens": 354
+     "tokens": 353
     }
    ]
   },
@@ -724,7 +724,7 @@
      "path": "shards/group/module-recoded-adult-mental-health.jsonl",
      "form": "jsonl",
      "variables": 10,
-     "tokens": 3309
+     "tokens": 3308
     },
     {
      "path": "shards/group/module-recoded-adult-mental-health.txt",
@@ -772,7 +772,7 @@
      "path": "shards/group/module-recoded-demographics.txt",
      "form": "txt",
      "variables": 6,
-     "tokens": 402
+     "tokens": 401
     }
    ]
   },
@@ -896,7 +896,7 @@
      "path": "shards/group/module-recoded-mental-health-services-utilization.txt",
      "form": "txt",
      "variables": 1,
-     "tokens": 240
+     "tokens": 239
     }
    ]
   },
@@ -978,7 +978,7 @@
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
      "variables": 31,
-     "tokens": 9657
+     "tokens": 9656
     },
     {
      "path": "shards/scale/yes-no.txt",
