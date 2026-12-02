@@ -14,6 +14,8 @@ Where each field comes from (STANDARD.md §3):
   (publisher), with its page
 - the name's spelling, which codes occur, counts for availability, storage type: the data file
 - measure: build/slice.yaml (hand, Claude, Task 60)
+- role: rule nsduh_role (the key, dataset.yaml's design, question text, the codebook's recodes), or
+  build/slice.yaml's `roles` (hand)
 - missing types: rule nsduh_missing_from_labels (the codebook marks no codes as missing;
   SAMHSA writes its reserved codes' labels in capitals, e.g. "94 = DON'T KNOW")
 - links between releases and module groups: the comparability chart (publisher)
@@ -53,6 +55,7 @@ DATASET = "nsduh"
 CROSSWALK = "nsduh-puf-comparability-2025"
 RULE_VERSION = "0.1"
 SPEC = {}
+DESIGN_ROLES = {}
 
 # ---------------------------------------------------------------- the codebook
 
@@ -282,6 +285,47 @@ def read_data(path, wanted):
 
 # ---------------------------------------------------------------- build
 
+def design_roles():
+    """{NAME: role} for the design's weights, strata and PSUs, from dataset.yaml (every release's design)."""
+    ds = yaml.safe_load((ROOT / "dataset.yaml").read_text())
+    out = {}
+    for d in [ds.get("design") or {}] + [r.get("design") or {} for r in ds.get("releases") or []]:
+        for w in d.get("weights") or []:
+            out[(w if isinstance(w, str) else w["name"]).upper()] = "weight"
+        for k in ("strata", "psu"):
+            for v in [d[k]] if isinstance(d.get(k), str) else d.get(k) or []:
+                out[v.upper()] = "design"
+    return out
+
+
+RECODE_LABEL = re.compile(r"^RC-|IMPUTATION REVISED|IMP REV\b")
+
+
+def nsduh_role(name, rec, entry, measure):
+    """The record's role (STANDARD.md §4.1), by rule nsduh_role, or from slice.yaml's `roles` (hand):
+    - identifier: the key (measure identifier, QUESTID2); weight, design: named in dataset.yaml's design;
+    - answer: the codebook gives question text;
+    - recode: the codebook lists the variables it's built from, or SAMHSA's label marks it a recode
+      ("RC-") or an imputation-revised variable ("IMPUTATION REVISED", "IMP REV"), which SAMHSA edits
+      and imputes from the answers."""
+    hand = (SPEC.get("roles") or {}).get(name)
+    if hand:
+        return hand["role"], {"origin": "hand", "author": hand["author"], "date": hand["date"], "note": hand["note"]}
+    rule = {"origin": "rule", "rule": "nsduh_role", "rule_version": RULE_VERSION}
+    if measure == "identifier":
+        return "identifier", {**rule, "note": "The respondent identifier, the file's key."}
+    if name in DESIGN_ROLES:
+        return DESIGN_ROLES[name], {**rule, "note": "Named in dataset.yaml's design."}
+    if rec.get("questions"):
+        return "answer", {**rule, "note": "The codebook gives the question's text."}
+    if entry.get("recode"):
+        return "recode", {**rule, "note": "The codebook lists the variables it's built from."}
+    if RECODE_LABEL.search(rec["label"]):
+        return "recode", {**rule, "note": "SAMHSA's label marks it a recode (RC-) or an imputation-revised variable, "
+                                          "which SAMHSA edits and imputes from the answers."}
+    raise SystemExit(f"nsduh_role: no rule gives {rec['release']} {rec['name']} a role; add it to slice.yaml's roles")
+
+
 def build_record(name, release, rel, entry, counts, storage, spelled, measure, spec):
     wave = int(release)
     rec = {"dataset": DATASET, "release": release, "name": spelled[name]}
@@ -345,6 +389,9 @@ def build_record(name, release, rel, entry, counts, storage, spelled, measure, s
                                      f"isn't the data's {min(found) if found else None}-{max(found) if found else None}"))
     if entry.get("recode"):
         rec.setdefault("extensions", {})["nsduh"] = {"source_variables": entry["refs"]}
+    # The role's provenance (rule nsduh_role, or hand) goes in provenance.fields["role"] once the schema
+    # allows it; v0.4.0's schema doesn't list `role` among the fields.
+    rec["role"], _role_origin = nsduh_role(name, rec, entry, measure)
     record_origin = {**loc, "note": "The name is spelled as in this release's data file"
                      + (" (the codebook writes it in capitals)." if rec["name"] != name else ".")}
     rec["provenance"] = {"record": record_origin, "fields": fields}
@@ -461,6 +508,7 @@ def links_and_groups(records_by_release, crosswalk, releases):
 def main():
     global SPEC
     spec = SPEC = yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
+    DESIGN_ROLES.update(design_roles())
     wanted = [n.upper() for n in spec["variables"]]
     measures = {n.upper(): m for n, m in spec["variables"].items()}
     crosswalk = load_crosswalk()

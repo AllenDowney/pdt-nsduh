@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.3.2",
- "inputs_sha256": "a34b179cad5b5f71cdb2baae72e1360e7715ee4b639909bad4463d07446346fd",
- "generator_sha256": "a960332552d78033c3b466d28999c233df687f01464ba183a6693141f561a91e",
+ "pdt_version": "0.4.0",
+ "inputs_sha256": "675ea588186b5b6e52af43bcdb745200b12a85007fbb250b6bcc37771fecca57",
+ "generator_sha256": "e843f153432dd2d3b1c42ea05ecdd7c6f08e2404597e69466196f25343d97250",
  "dataset": "nsduh",
  "max_tokens": 20000,
  "shards": [
@@ -28,7 +28,7 @@
      "path": "shards/table/2023.jsonl",
      "form": "jsonl",
      "variables": 51,
-     "tokens": 14879
+     "tokens": 15109
     },
     {
      "path": "shards/table/2023.txt",
@@ -61,7 +61,7 @@
      "path": "shards/table/2024.jsonl",
      "form": "jsonl",
      "variables": 51,
-     "tokens": 14776
+     "tokens": 15006
     },
     {
      "path": "shards/table/2024.txt",
@@ -94,7 +94,7 @@
      "path": "shards/table/2025.jsonl",
      "form": "jsonl",
      "variables": 53,
-     "tokens": 15552
+     "tokens": 15791
     },
     {
      "path": "shards/table/2025.txt",
@@ -136,7 +136,7 @@
      "path": "shards/group/module-adult-depression.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 2677
+     "tokens": 2704
     },
     {
      "path": "shards/group/module-adult-depression.txt",
@@ -178,7 +178,7 @@
      "path": "shards/group/module-adult-mental-health.jsonl",
      "form": "jsonl",
      "variables": 18,
-     "tokens": 9156
+     "tokens": 9237
     },
     {
      "path": "shards/group/module-adult-mental-health.txt",
@@ -220,7 +220,7 @@
      "path": "shards/group/module-alcohol.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 2191
+     "tokens": 2218
     },
     {
      "path": "shards/group/module-alcohol.txt",
@@ -262,7 +262,7 @@
      "path": "shards/group/module-cocaine.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 1008
+     "tokens": 1022
     },
     {
      "path": "shards/group/module-cocaine.txt",
@@ -304,7 +304,7 @@
      "path": "shards/group/module-heroin.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 938
+     "tokens": 952
     },
     {
      "path": "shards/group/module-heroin.txt",
@@ -346,7 +346,7 @@
      "path": "shards/group/module-identification.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 696
+     "tokens": 713
     },
     {
      "path": "shards/group/module-identification.txt",
@@ -388,7 +388,7 @@
      "path": "shards/group/module-imputed-adult-depression.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 817
+     "tokens": 830
     },
     {
      "path": "shards/group/module-imputed-adult-depression.txt",
@@ -430,7 +430,7 @@
      "path": "shards/group/module-imputed-adult-mental-health.jsonl",
      "form": "jsonl",
      "variables": 21,
-     "tokens": 5468
+     "tokens": 5562
     },
     {
      "path": "shards/group/module-imputed-adult-mental-health.txt",
@@ -472,7 +472,7 @@
      "path": "shards/group/module-imputed-demographics.jsonl",
      "form": "jsonl",
      "variables": 9,
-     "tokens": 2981
+     "tokens": 3021
     },
     {
      "path": "shards/group/module-imputed-demographics.txt",
@@ -514,7 +514,7 @@
      "path": "shards/group/module-marijuana.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 2120
+     "tokens": 2147
     },
     {
      "path": "shards/group/module-marijuana.txt",
@@ -556,7 +556,7 @@
      "path": "shards/group/module-methamphetamine.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 1077
+     "tokens": 1091
     },
     {
      "path": "shards/group/module-methamphetamine.txt",
@@ -598,7 +598,7 @@
      "path": "shards/group/module-nicotine.jsonl",
      "form": "jsonl",
      "variables": 9,
-     "tokens": 2593
+     "tokens": 2633
     },
     {
      "path": "shards/group/module-nicotine.txt",
@@ -640,7 +640,7 @@
      "path": "shards/group/module-pain-relievers.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 1530
+     "tokens": 1544
     },
     {
      "path": "shards/group/module-pain-relievers.txt",
@@ -682,7 +682,7 @@
      "path": "shards/group/module-recoded-adolescent-depression.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 835
+     "tokens": 848
     },
     {
      "path": "shards/group/module-recoded-adolescent-depression.txt",
@@ -724,7 +724,7 @@
      "path": "shards/group/module-recoded-adult-mental-health.jsonl",
      "form": "jsonl",
      "variables": 10,
-     "tokens": 3308
+     "tokens": 3353
     },
     {
      "path": "shards/group/module-recoded-adult-mental-health.txt",
@@ -766,7 +766,7 @@
      "path": "shards/group/module-recoded-demographics.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 2156
+     "tokens": 2183
     },
     {
      "path": "shards/group/module-recoded-demographics.txt",
@@ -808,7 +808,7 @@
      "path": "shards/group/module-recoded-drug-use.jsonl",
      "form": "jsonl",
      "variables": 30,
-     "tokens": 6174
+     "tokens": 6309
     },
     {
      "path": "shards/group/module-recoded-drug-use.txt",
@@ -850,7 +850,7 @@
      "path": "shards/group/module-recoded-income.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 712
+     "tokens": 725
     },
     {
      "path": "shards/group/module-recoded-income.txt",
@@ -890,7 +890,7 @@
      "path": "shards/group/module-recoded-mental-health-services-utilization.jsonl",
      "form": "jsonl",
      "variables": 1,
-     "tokens": 427
+     "tokens": 431
     },
     {
      "path": "shards/group/module-recoded-mental-health-services-utilization.txt",
@@ -932,7 +932,7 @@
      "path": "shards/group/module-sample-weighting-and-estimation-vars.jsonl",
      "form": "jsonl",
      "variables": 9,
-     "tokens": 1310
+     "tokens": 1350
     },
     {
      "path": "shards/group/module-sample-weighting-and-estimation-vars.txt",
@@ -978,7 +978,7 @@
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
      "variables": 31,
-     "tokens": 9656
+     "tokens": 9796
     },
     {
      "path": "shards/scale/yes-no.txt",

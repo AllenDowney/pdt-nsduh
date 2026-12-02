@@ -47,6 +47,7 @@ design:
   note: "ANALWT2_C is the final person-level sample weight, VESTR_C the variance stratum and VEREP the variance primary sampling unit, as SAMHSA's codebook labels them. SAMHSA's 2023 codebook (Sections 3 and 15, Appendix F.6) says that VESTR_C and VEREP are pseudo-strata and pseudo-replicates within strata, treated for confidentiality; that standard errors of means and proportions can be estimated by Taylor series linearization; and that an analysis pooling years should divide the weight by the number of years (ANALWT2_C/2 for two years, ANALWT2_C/3 for three). The 2024 and 2025 codebooks don't repeat this, and the codebooks read here don't say whether the pooling advice holds across years whose strata are coded differently (2025 uses 50001 to 50050, 2023 and 2024 use 40001 to 40050); SAMHSA's Data Users' Guides cover those years and weren't read here."
 releases:
   - id: "2023"
+    kind: wave
     label: "NSDUH 2023 public use file (v2)"
     status: current
     sources: [nsduh-2023-stata, nsduh-2023-codebook, nsduh-puf-comparability-2025]
@@ -56,6 +57,7 @@ releases:
       psu: VEREP
       note: "ANALWT2_C is the final person-level sample weight, VESTR_C the variance stratum and VEREP the variance primary sampling unit, as SAMHSA's codebook labels them. In this file VESTR_C has 50 strata, coded 40001 to 40050, with two PSUs (VEREP 1 and 2) in each, and ANALWT2_C sums to 283.5 million (counted in the data, 2026-11-29). SAMHSA's 2023 codebook (Sections 3 and 15, Appendix F.6) says that VESTR_C and VEREP are pseudo-strata and pseudo-replicates within strata, treated for confidentiality; that standard errors of means and proportions can be estimated by Taylor series linearization; and that an analysis pooling years should divide the weight by the number of years (ANALWT2_C/2 for two years, ANALWT2_C/3 for three). The 2024 and 2025 codebooks don't repeat this, and the codebooks read here don't say whether the pooling advice holds across years whose strata are coded differently (2025 uses 50001 to 50050, 2023 and 2024 use 40001 to 40050); SAMHSA's Data Users' Guides cover those years and weren't read here."
   - id: "2024"
+    kind: wave
     label: "NSDUH 2024 public use file (v1)"
     status: current
     sources: [nsduh-2024-stata, nsduh-2024-codebook, nsduh-puf-comparability-2025]
@@ -65,6 +67,7 @@ releases:
       psu: verep
       note: "ANALWT2_C is the final person-level sample weight, VESTR_C the variance stratum and verep the variance primary sampling unit, as SAMHSA's codebook labels them; this file writes most names in lowercase (verep), while the codebook and the other years use capitals. VESTR_C has 50 strata, coded 40001 to 40050, with two PSUs (verep 1 and 2) in each, and ANALWT2_C sums to 288.2 million (counted in the data, 2026-11-29). SAMHSA's 2023 codebook (Sections 3 and 15, Appendix F.6) says that VESTR_C and VEREP are pseudo-strata and pseudo-replicates within strata, treated for confidentiality; that standard errors of means and proportions can be estimated by Taylor series linearization; and that an analysis pooling years should divide the weight by the number of years (ANALWT2_C/2 for two years, ANALWT2_C/3 for three). The 2024 and 2025 codebooks don't repeat this, and the codebooks read here don't say whether the pooling advice holds across years whose strata are coded differently (2025 uses 50001 to 50050, 2023 and 2024 use 40001 to 40050); SAMHSA's Data Users' Guides cover those years and weren't read here."
   - id: "2025"
+    kind: wave
     label: "NSDUH 2025 public use file (v1)"
     status: current
     sources: [nsduh-2025-stata, nsduh-2025-codebook, nsduh-puf-comparability-2025]
