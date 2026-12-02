@@ -389,9 +389,7 @@ def build_record(name, release, rel, entry, counts, storage, spelled, measure, s
                                      f"isn't the data's {min(found) if found else None}-{max(found) if found else None}"))
     if entry.get("recode"):
         rec.setdefault("extensions", {})["nsduh"] = {"source_variables": entry["refs"]}
-    # The role's provenance (rule nsduh_role, or hand) goes in provenance.fields["role"] once the schema
-    # allows it; v0.4.0's schema doesn't list `role` among the fields.
-    rec["role"], _role_origin = nsduh_role(name, rec, entry, measure)
+    rec["role"], fields["role"] = nsduh_role(name, rec, entry, measure)
     record_origin = {**loc, "note": "The name is spelled as in this release's data file"
                      + (" (the codebook writes it in capitals)." if rec["name"] != name else ".")}
     rec["provenance"] = {"record": record_origin, "fields": fields}
