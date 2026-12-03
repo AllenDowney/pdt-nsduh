@@ -299,6 +299,23 @@ def design_roles():
 
 
 RECODE_LABEL = re.compile(r"^RC-|IMPUTATION REVISED|IMP REV\b")
+# SAMHSA's 2023 codebook, Section 14: imputed variables "can be identified in the codebook by their
+# labels, within which can be found the words 'IMPUTATION REVISED' or abbreviations such as 'IMP REV.'"
+IMPUTED_LABEL = re.compile(r"IMPUTATION[ -]REVISED|\bIMP REV\b")
+
+
+def nsduh_imputed(release, rec):
+    """Provenance for `imputed: true` (STANDARD.md §4.1) when SAMHSA's label marks the variable
+    imputation-revised, else None. IRSEX isn't marked: the 2024 and 2025 codebooks' note says "no
+    imputation was required" and the IR prefix is kept for consistency, and the 2023 codebook's footnote 39
+    says the same of sex assigned at birth."""
+    if not IMPUTED_LABEL.search(rec["label"]):
+        return None
+    if rec["name"].upper() == "IRSEX" or "no imputation was required" in (rec.get("notes") or ""):
+        return None
+    return {"origin": "rule", "rule": "nsduh_imputed", "rule_version": RULE_VERSION,
+            "note": "SAMHSA's label says IMPUTATION REVISED (or IMP REV): its 2023 codebook (Section 14) says "
+                    "these variables had missing values replaced by statistical imputation."}
 
 
 def nsduh_role(name, rec, entry, measure):
@@ -390,6 +407,9 @@ def build_record(name, release, rel, entry, counts, storage, spelled, measure, s
     if entry.get("recode"):
         rec.setdefault("extensions", {})["nsduh"] = {"source_variables": entry["refs"]}
     rec["role"], fields["role"] = nsduh_role(name, rec, entry, measure)
+    imputed = nsduh_imputed(release, rec)
+    if imputed:
+        rec["imputed"], fields["imputed"] = True, imputed
     record_origin = {**loc, "note": "The name is spelled as in this release's data file"
                      + (" (the codebook writes it in capitals)." if rec["name"] != name else ".")}
     rec["provenance"] = {"record": record_origin, "fields": fields}

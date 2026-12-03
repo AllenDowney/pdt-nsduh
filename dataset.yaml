@@ -40,6 +40,11 @@ dimensions:
   wave:
     label: "year"
     note: "One release per survey year. SAMHSA says that data from 2020 on aren't comparable with 2019 and earlier (web interviews began in late 2020), and that 2020 isn't comparable with 2021; SAMHSA's crosswalk chart says, variable by variable, which variables are comparable from 2021 to 2025."
+# SAMHSA's own rule, closely paraphrased from the 2023 codebook; the 2024 and 2025 codebooks don't repeat it.
+pooling:
+  text: "For a single year, use the person-level analysis weight ANALWT2_C. An analysis that combines data from several years should use pooled weights: divide the weight by the number of years combined (ANALWT2_C/2 for two years, ANALWT2_C/3 for three). With years combined, the degrees of freedom for standard errors may change."
+  source: nsduh-2023-codebook
+  location: "Appendix F.6, Pooled Weights When Using Multiple Years of Data, and the notes to Exhibits F.1 and F.2"
 design:
   weights: [ANALWT2_C]
   strata: VESTR_C
