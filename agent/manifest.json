@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.4.2",
- "inputs_sha256": "5eaa171305e2587ad14b8fa135e09fe58e51dbe4f110c04615d608e8fc1e9786",
- "generator_sha256": "cc3e2a5bd255a7a81368f454d6ccdd247fbe61ac41fb959dfa1423774bb91512",
+ "pdt_version": "0.5.0",
+ "inputs_sha256": "abbc7d0008aa4bf5abad8550e2ee56961d7bec3f80aad3ec9a4a11f42a5c8162",
+ "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "nsduh",
  "max_tokens": 20000,
  "shards": [
@@ -28,7 +28,7 @@
      "path": "shards/table/2023.jsonl",
      "form": "jsonl",
      "variables": 51,
-     "tokens": 15505
+     "tokens": 15640
     },
     {
      "path": "shards/table/2023.txt",
@@ -61,7 +61,7 @@
      "path": "shards/table/2024.jsonl",
      "form": "jsonl",
      "variables": 51,
-     "tokens": 15402
+     "tokens": 15537
     },
     {
      "path": "shards/table/2024.txt",
@@ -94,7 +94,7 @@
      "path": "shards/table/2025.jsonl",
      "form": "jsonl",
      "variables": 53,
-     "tokens": 16202
+     "tokens": 16337
     },
     {
      "path": "shards/table/2025.txt",
@@ -388,7 +388,7 @@
      "path": "shards/group/module-imputed-adult-depression.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 854
+     "tokens": 894
     },
     {
      "path": "shards/group/module-imputed-adult-depression.txt",
@@ -430,7 +430,7 @@
      "path": "shards/group/module-imputed-adult-mental-health.jsonl",
      "form": "jsonl",
      "variables": 21,
-     "tokens": 5725
+     "tokens": 6009
     },
     {
      "path": "shards/group/module-imputed-adult-mental-health.txt",
@@ -472,7 +472,7 @@
      "path": "shards/group/module-imputed-demographics.jsonl",
      "form": "jsonl",
      "variables": 9,
-     "tokens": 3091
+     "tokens": 3172
     },
     {
      "path": "shards/group/module-imputed-demographics.txt",
@@ -978,7 +978,7 @@
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
      "variables": 31,
-     "tokens": 10036
+     "tokens": 10117
     },
     {
      "path": "shards/scale/yes-no.txt",
